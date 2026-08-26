@@ -137,6 +137,7 @@ body::before{
   padding:clamp(16px,2.2vw,26px); position:relative; min-height:0;
   box-shadow:0 16px 40px rgba(0,0,0,.4);
 }
+#setupCard{padding-bottom:clamp(24px,3.4vw,38px)}
 .card h2{
   font-family:var(--display); letter-spacing:.18em; font-weight:400;
   margin:0 0 .5em; font-size:clamp(18px,2.3vw,26px); color:var(--gold);
@@ -144,9 +145,6 @@ body::before{
   display:flex; align-items:center; gap:.5em;
 }
 .card h2 .star{color:var(--pink); font-size:.8em}
-.welcome{font-size:clamp(16px,1.7vw,18px); line-height:1.6; color:var(--bone)}
-.welcome .lede{color:#fff}
-
 .rules{list-style:none; margin:1.1em 0 0; padding:0; display:grid; gap:.55em}
 .rules li{position:relative; padding-left:1.7em; font-size:clamp(15px,1.6vw,17px);
   line-height:1.45; color:var(--bone)}
@@ -154,31 +152,35 @@ body::before{
   text-shadow:0 0 8px rgba(255,200,90,.6)}
 
 /* numbered how-to-watch steps (a real sequence, so numbers earn their place) */
-.steps{list-style:none; counter-reset:step; margin:1em 0 0; padding:0; display:grid; gap:.6em}
-.steps li{position:relative; counter-increment:step; padding-left:2.7em; min-height:1.9em;
-  display:flex; align-items:center; line-height:1.35;
-  font-size:clamp(15px,1.65vw,17.5px); color:var(--bone)}
-.steps li::before{content:counter(step); position:absolute; left:0; top:50%; transform:translateY(-50%);
+.steps{list-style:none; counter-reset:step; margin:1em 0 0; padding:0; display:grid; gap:.7em}
+.steps li{position:relative; counter-increment:step; padding-left:2.7em; min-height:1.85em;
+  line-height:1.35; font-size:clamp(15px,1.65vw,17.5px); color:var(--bone)}
+.steps li::before{content:counter(step); position:absolute; left:0; top:0;
   width:1.85em; height:1.85em; display:grid; place-items:center; border-radius:50%;
   font-family:var(--display); font-size:.98em; color:var(--velvet);
   background:radial-gradient(circle at 34% 28%, #ffe6a8, var(--gold));
   box-shadow:0 0 12px rgba(255,200,90,.5)}
-.steps b{color:var(--gold)}
+.steps b{color:var(--gold); margin:0 .18em}
+.stepMain{display:flex; align-items:center; min-height:1.85em}
+.stepNote{margin-top:.4em; font-size:clamp(13px,1.4vw,14.5px); color:var(--dim); line-height:1.5}
+.stepNote b{color:var(--bone); font-weight:600; margin:0 .18em}
 kbd{font-family:var(--body); font-weight:700; font-size:.84em; color:var(--velvet);
   background:var(--bone); border-radius:4px; padding:.08em .5em; margin:0 .12em;
   box-shadow:0 1px 0 rgba(0,0,0,.45); letter-spacing:.02em; white-space:nowrap}
 
 .qnote{margin-top:.8em; font-size:clamp(14px,1.5vw,15.5px); color:var(--dim); line-height:1.5}
-.qnote b{color:var(--bone); font-weight:600}
+.qnote b{color:var(--bone); font-weight:600; margin:0 .18em}
 
-/* "video not playing?" codec-fix callout */
-.callout{margin-top:1.1em; padding:.85em 1em; border-radius:6px; line-height:1.5;
-  font-size:clamp(14.5px,1.55vw,16px); color:var(--bone);
+/* Setup card: beta branch + codec-fix tool */
+.fixbox{margin-top:.4em; padding:.85em 1em; border-radius:6px;
+  display:flex; align-items:center; gap:1em;
   background:linear-gradient(180deg, rgba(55,227,255,.10), rgba(255,61,139,.07));
   border:1px solid rgba(55,227,255,.28)}
-.callout b{color:var(--cyan)}
-.callout a{color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(255,200,90,.5)}
-.callout .k{color:var(--pink); font-weight:700}
+.fixbox .qr-frame{width:min(84px,22vw); padding:8px; flex:none}
+.fixlabel{font-family:var(--display); letter-spacing:.14em; font-size:clamp(14px,1.6vw,16px);
+  color:var(--cyan); text-shadow:0 0 10px rgba(55,227,255,.5)}
+.fixaddr{margin-top:.25em; font-size:clamp(13px,1.4vw,14.5px); color:var(--bone);
+  word-break:break-all; letter-spacing:.02em}
 
 .leftcol{display:flex; flex-direction:column; gap:clamp(12px,2vw,22px); min-height:0}
 .rail{display:flex; flex-direction:column; gap:clamp(12px,2vw,22px); min-height:0; justify-content:flex-start}
@@ -238,21 +240,23 @@ kbd{font-family:var(--body); font-weight:700; font-size:.84em; color:var(--velve
     <section class="grid">
       <!-- Left: how to watch + house rules -->
       <div class="leftcol">
+        <div class="card" id="setupCard">
+          <h2><span class="star">★</span> Setup</h2>
+          <ol class="steps" id="setupSteps"></ol>
+        </div>
         <div class="card">
           <h2><span class="star">★</span> How to Watch</h2>
-          <div class="welcome" id="welcome"></div>
           <ol class="steps" id="steps"></ol>
           <div class="qnote" id="qnote"></div>
-          <div class="callout" id="callout"></div>
         </div>
+      </div>
+
+      <!-- Side rail: welcome + Discord QR -->
+      <div class="rail">
         <div class="card">
           <h2><span class="star">★</span> WELCOME!</h2>
           <ul class="rules" id="rules"></ul>
         </div>
-      </div>
-
-      <!-- Side rail: Discord QR -->
-      <div class="rail">
         <div class="card qr-card">
           <div class="qr-frame"><img id="qr" alt="Discord QR code"></div>
           <div class="cap">JOIN THE LOBBY</div>
@@ -280,10 +284,23 @@ const CONFIG = {
   // Your Discord invite. The QR code and the label beneath it both use this.
   discordUrl: "https://discord.gg/YRaD4MnKr",
 
-  // Copy. The "welcome" line sits atop the How to Watch card.
-  welcome:
-    "It's 2010 and you're on South Lamar in Austin Texas. The movie theater " +
-    "and Highball have working screens. Here's how to use them:",
+  // Setup steps. Each step's main line should stay short — the numbered-step style
+  // is built for one line, not wrapped paragraphs. `note` is a small muted line
+  // rendered under that step; `fix: true` instead renders the codec-fix QR + address.
+  setup: [
+    {
+      text: "Switch GMod to the <b>x86-64</b> beta branch in Steam.",
+      note: "Steam &rarr; right-click <b>Garry's Mod</b> &rarr; Properties &rarr; Betas &rarr; <b>x86-64</b>"
+    },
+    {
+      text: "Run <b>GModPatchTool</b> to fix the media codec.",
+      fix: true
+    },
+    {
+      text: "If anything breaks, just run the tool again — no need to re-download it.",
+      note: "GMod patches and file validation can break cinema."
+    }
+  ],
 
   // The video-request flow. <kbd>..</kbd> renders a key cap; <b>..</b> bolds.
   howToWatch: [
@@ -298,7 +315,9 @@ const CONFIG = {
     "<b>Toggle Fullscreen</b>, and <b>Refresh Theater</b>.",
 
   // Codec fix. This is the exact URL the gamemode itself points players to.
-  codecFixUrl: "https://www.solsticegamestudios.com/fixmedia/",
+  // Not rendered as a clickable link anywhere — it's shown as plain text (and a QR
+  // code) since it needs to be readable/scannable from the GMod loading screen.
+  codecFixUrl: "https://solsticegamestudios.com/fixmedia/",
 
   rules: [
     "This map/server is a work in progress",
@@ -312,9 +331,37 @@ const CONFIG = {
 (function(){
   const $ = function(id){ return document.getElementById(id); };
 
-  // --- how to watch + rules copy ---
-  $("welcome").innerHTML = '<span class="lede">' + CONFIG.welcome + '</span>';
+  // --- setup steps ---
+  var su = $("setupSteps");
+  (CONFIG.setup || []).forEach(function(step){
+    var li = document.createElement("li");
 
+    var main = document.createElement("div");
+    main.className = "stepMain";
+    main.innerHTML = step.text;
+    li.appendChild(main);
+
+    if (step.note){
+      var note = document.createElement("div");
+      note.className = "stepNote";
+      note.innerHTML = step.note;
+      li.appendChild(note);
+    }
+
+    if (step.fix){
+      var fix = document.createElement("div");
+      fix.className = "fixbox";
+      fix.innerHTML =
+        '<div class="qr-frame"><img id="qrFix" alt="Media codec fix QR code"></div>' +
+        '<div><div class="fixlabel">GModPatchTool</div><div class="fixaddr" id="fixAddr"></div></div>';
+      li.appendChild(fix);
+    }
+
+    su.appendChild(li);
+  });
+  if ($("fixAddr")) $("fixAddr").textContent = (CONFIG.codecFixUrl || "").replace(/^https?:\/\//,"").replace(/\/$/,"");
+
+  // --- how to watch + rules copy ---
   var st = $("steps");
   (CONFIG.howToWatch || []).forEach(function(s){
     var li = document.createElement("li"); li.innerHTML = s; st.appendChild(li);
@@ -322,17 +369,10 @@ const CONFIG = {
 
   if (CONFIG.qMenuNote) $("qnote").innerHTML = CONFIG.qMenuNote;
 
-  var host = (CONFIG.codecFixUrl || "").replace(/^https?:\/\//,"").replace(/\/$/,"");
-  $("callout").innerHTML =
-    '<b>Video not playing?</b> A black screen or no sound means GMod needs the media codec fix. ' +
-    'Run <a href="' + CONFIG.codecFixUrl + '" target="_blank" rel="noopener">GModPatchTool</a>' +
-    (host ? ' (' + host + ')' : '') +
-    ', then <span class="k">re-run it after any GMod update</span>. Most Windows players are fine without it.';
-
   var rl = $("rules");
   CONFIG.rules.forEach(function(r){ var li=document.createElement("li"); li.textContent=r; rl.appendChild(li); });
 
-  // --- QR code (generated on the client from CONFIG.discordUrl) ---
+  // --- QR codes (generated on the client) ---
   try{
     if (typeof qrcode === "function"){
       var qr = qrcode(0, "M");
@@ -342,6 +382,15 @@ const CONFIG = {
     }
   }catch(e){ /* leave the frame blank if generation fails */ }
   $("discordLabel").textContent = CONFIG.discordUrl.replace(/^https?:\/\//,"");
+
+  try{
+    if (typeof qrcode === "function" && CONFIG.codecFixUrl){
+      var qrFix = qrcode(0, "M");
+      qrFix.addData(CONFIG.codecFixUrl);
+      qrFix.make();
+      $("qrFix").src = qrFix.createDataURL(5, 4);
+    }
+  }catch(e){ /* leave the frame blank if generation fails */ }
 
   // --- GMod loading-screen callbacks (GMod calls these globals if defined) ---
   var filesTotal = 0;
