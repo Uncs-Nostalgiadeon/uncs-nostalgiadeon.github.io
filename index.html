@@ -225,7 +225,7 @@ kbd{font-family:var(--body); font-weight:700; font-size:.84em; color:var(--velve
       <span class="bulbs h top"></span><span class="bulbs h bottom"></span>
       <span class="bulbs v left"></span><span class="bulbs v right"></span>
       <div class="eyebrow">Now Showing</div>
-      <h1 class="title" id="marqueeTitle">UNC'S NOSTALGIADEON</h1>
+      <h1 class="title" id="marqueeTitle">UNC'S NOSTALGIODEON</h1>
       <div class="subtitle">SOUTH AUSTIN</div>
       <div class="showing">Alamo Auditoriums · The Highball · The Old South Lamar Strip</div>
     </section>
@@ -261,6 +261,10 @@ kbd{font-family:var(--body); font-weight:700; font-size:.84em; color:var(--velve
           <div class="qr-frame"><img id="qr" alt="Discord QR code"></div>
           <div class="cap">JOIN THE LOBBY</div>
           <div class="sub" id="discordLabel"></div>
+        </div>
+        <div class="card">
+          <h2><span class="star">★</span> CHANGE NOTES</h2>
+          <ul class="rules" id="changeNotes"></ul>
         </div>
       </div>
     </section>
@@ -322,6 +326,12 @@ const CONFIG = {
   rules: [
     "This map/server is a work in progress",
     "Please join our Discord to say hi and make requests"
+  ],
+
+  // Change notes. Newest entry first; keep this to the last 2-3 so the
+  // fixed-height layout doesn't overflow the screen.
+  changeNotes: [
+    { date: "2026-09-05", text: "Now with sunshine!" }
   ]
 };
 
@@ -371,6 +381,13 @@ const CONFIG = {
 
   var rl = $("rules");
   CONFIG.rules.forEach(function(r){ var li=document.createElement("li"); li.textContent=r; rl.appendChild(li); });
+
+  var cn = $("changeNotes");
+  (CONFIG.changeNotes || []).forEach(function(n){
+    var li = document.createElement("li");
+    li.innerHTML = "<b>" + n.date + "</b> — " + n.text;
+    cn.appendChild(li);
+  });
 
   // --- QR codes (generated on the client) ---
   try{
